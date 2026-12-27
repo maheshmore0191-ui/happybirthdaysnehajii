@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #140910;
+      --bg-2: #240c18;
+      --surface: rgba(255, 246, 250, 0.06);
+      --surface-strong: rgba(255, 246, 250, 0.11);
+      --border: rgba(255, 196, 218, 0.18);
+      --text: #fff5f8;
+      --muted: #dfb7c7;
+      --rose: #ff5c8a;
+      --gold: #f5c97b;
+      --paper: #fff8f5;
+      --ink: #2b131d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 92, 138, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(245, 201, 123, 0.16), transparent 40%),
+        linear-gradient(160deg, var(--bg), var(--bg-2));
+      overflow-x: hidden;
+    }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(20, 9, 16, 0.65);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 22px 96px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 74px 0 54px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 600;
+      line-height: 1.02;
+      margin-bottom: 18px;
+    }
+
+    h1 span {
+      font-style: italic;
+      background: linear-gradient(120deg, #ff9ab8, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lead {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1.03rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn, .btn-ghost {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--rose), #d9265a);
+      color: #fff;
+      box-shadow: 0 14px 34px rgba(255, 92, 138, 0.35);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover { background: var(--surface-strong); }
+
+    /* Envelope Letter */
+    .letter-section {
+      margin: 28px auto 72px;
+      max-width: 720px;
+    }
+
+    .envelope-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    .envelope-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .seal {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff85a8, #9f1239);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      box-shadow: 0 8px 20px rgba(159, 18, 57, 0.5);
+      flex-shrink: 0;
+    }
+
+    .letter-paper {
+      display: none;
+      margin-top: 24px;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 34px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.32rem;
+      line-height: 1.72;
+      box-shadow: inset 0 0 0 1px rgba(43, 19, 29, 0.08);
+    }
+
+    .letter-paper.open {
+      display: block;
+      animation: reveal 0.45s ease;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 600;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Memory Deck */
+    .deck-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 78px;
+    }
+
+    .polaroid-stage {
+      position: relative;
+      height: 390px;
+      display: grid;
+      place-items: center;
+    }
+
+    .polaroid {
+      position: absolute;
+      width: min(310px, 86vw);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 14px 14px 54px;
+      border-radius: 10px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.48);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      cursor: pointer;
+    }
+
+    .polaroid-art {
+      height: 240px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      font-style: italic;
+      color: #fff;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .polaroid-caption {
+      margin-top: 14px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.28rem;
+      font-weight: 600;
+    }
+
+    .deck-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .deck-panel h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.85rem;
+      margin-bottom: 10px;
+    }
+
+    .deck-panel p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    /* Flip Cards */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 16px;
+      margin-bottom: 78px;
+    }
+
+    .flip-card {
+      perspective: 900px;
+      height: 190px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .front {
+      background: var(--surface);
+    }
+
+    .front span {
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .front strong {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+    }
+
+    .back {
+      background: linear-gradient(150deg, rgba(255, 92, 138, 0.22), rgba(245, 201, 123, 0.14));
+      transform: rotateY(180deg);
+      justify-content: center;
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 0.96rem;
+    }
+
+    /* Wish Jar + Music Bar */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .panel h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .wish-output {
+      min-height: 92px;
+      margin: 16px 0;
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px dashed rgba(245, 201, 123, 0.35);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.32rem;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+    }
+
+    .track-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.24);
+    }
+
+    @media (max-width: 780px) {
+      .deck-wrap { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">For You, Always</div>
+      <nav class="nav-links">
+        <a href="#letter">Letter</a>
+        <a href="#memories">Memories</a>
+        <a href="#reasons">Reasons</a>
+        <a href="#wishes">Wish Jar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">✦ happy Birthday miss sneha </div>
+      <h1>Happy Birthday, <span>My Favorite Person</span></h1>
+      <p class="lead">
+        A quiet msg for...miss pari to hold the moments was
+        unforgettable and the promises waiting for the next one.
+      </p>
+      <div class="hero-actions">
+        <button class="btn" id="celebrateBtn">Light the Fireworks</button>
+        <a class="btn-ghost" href="#letter" style="text-decoration:none;">Read Your Letter</a>
+      </div>
+    </section>
+
+    <section class="letter-section" id="letter">
+      <div class="envelope-card">
+        <div class="envelope-trigger" id="toggleLetter">
+          <div>
+            <div style="font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);">Private Envelope</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;margin-top:3px;">Tap to break the seal &amp; read</div>
+          </div>
+          <div class="seal" aria-hidden="true">♥</div>
+        </div>
+        <div class="letter-paper" id="letterPaper">
+          <p>Dearest,</p>
+          <p style="margin-top:12px;">
+            the moment i had been you that was soo special happy birthday pari. The way your smile you.
+            the way keep annonging that was so beautifull and memories and your kind of that person that anyone wanna stay.
+            whenever you need me i'm there for you anytime
+            happy birthday pari......
+          </p>
+          <p style="margin-top:12px;">
+            May this year bring you softer mornings, bolder adventures, and every single thing your
+            heart has been quietly saving up for.
+          </p>
+          <p style="margin-top:16px;font-style:italic;">Always yours.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="memories">
+      <div class="section-head">
+        <h2>Memory Deck</h2>
+        <p>Click any card or press Next to cycle through your highlights (swap gradients for photos).</p>
+      </div>
+      <div class="deck-wrap">
+        <div class="polaroid-stage" id="polaroidStage"></div>
+        <div class="deck-panel">
+          <div id="memoryCounter" style="color:var(--gold);font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;">Memory 1 of 4</div>
+          <h3 id="memoryTitle" style="margin-top:8px;">Golden Hour Walk</h3>
+          <p id="memoryNote">When the sky turned apricot and we lost track of time talking about nothing.</p>
+          <button class="btn" id="nextMemoryBtn">Next Memory →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="reasons">
+      <div class="section-head">
+        <h2>Reasons I Adore You</h2>
+        <p>Tap each card to flip it.</p>
+      </div>
+      <div class="reasons-grid" id="reasonsGrid"></div>
+    </section>
+
+    <section class="bottom-grid" id="wishes">
+      <div class="panel">
+        <h3>Birthday Wish Jar</h3>
+        <p style="color:var(--muted);font-size:0.93rem;">Dm date idea for the year ahead.</p>
+        <div class="wish-output" id="wishOutput">“A midnight drive with our favorite playlist and zero destination with you and openly talks with you.”</div>
+        <button class="btn" id="drawWishBtn">Draw Another Wish</button>
+      </div>
+
+      <div class="panel">
+        <h3>Ambient Chime</h3>
+        <p style="color:var(--muted);font-size:0.93rem;">A gentle synthesized melody—no external audio files needed.</p>
+        <div class="track-row">
+          <div>
+            <div style="font-weight:600;">Velvet Music Box</div>
+            <div style="font-size:0.82rem;color:var(--muted);">Birthday Loop · WebAudio</div>
+          </div>
+          <button class="btn-ghost" id="chimeBtn">Play Chime</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Letter toggle
+    const toggleLetter = document.getElementById("toggleLetter");
+    const letterPaper = document.getElementById("letterPaper");
+    toggleLetter.addEventListener("click", () => letterPaper.classList.toggle("open"));
+
+    // Memory deck
+    const memories = [
+      { title: "Golden Hour Walk", tag: "Sunset", grad: "linear-gradient(135deg,#f59e0b,#e11d48)", note: "When the sky turned apricot and we lost track of time talking about nothing." },
+      { title: "Rainy Café Table", tag: "Coffee", grad: "linear-gradient(135deg,#7c3aed,#db2777)", note: "Two cups, one shared dessert, and your hand resting across mine." },
+      { title: "Late-Night Laughs", tag: "Inside Joke", grad: "linear-gradient(135deg,#ec4899,#f97316)", note: "The kind of laughing that hurts your ribs and makes strangers smile." },
+      { title: "Next Horizon", tag: "Ahead", grad: "linear-gradient(135deg,#be123c,#d97706)", note: "Every trip, stamp, and quiet Sunday still waiting for us." }
+    ];
+
+    let activeIdx = 0;
+    const stage = document.getElementById("polaroidStage");
+    const mTitle = document.getElementById("memoryTitle");
+    const mNote = document.getElementById("memoryNote");
+    const mCounter = document.getElementById("memoryCounter");
+
+    function renderDeck() {
+      stage.innerHTML = "";
+      memories.forEach((m, i) => {
+        const offset = (i - activeIdx + memories.length) % memories.length;
+        const card = document.createElement("div");
+        card.className = "polaroid";
+        const rot = offset === 0 ? -2 : offset * 5 - 3;
+        card.style.transform = `translate(${offset * 14}px, ${offset * 6}px) rotate(${rot}deg) scale(${1 - offset * 0.05})`;
+        card.style.zIndex = String(memories.length - offset);
+        card.style.opacity = offset > 2 ? "0" : "1";
+        card.innerHTML = `
+          <div class="polaroid-art" style="background:${m.grad}">${m.tag}</div>
+          <div class="polaroid-caption">${m.title}</div>
+        `;
+        card.addEventListener("click", () => { activeIdx = (activeIdx + 1) % memories.length; renderDeck(); });
+        stage.appendChild(card);
+      });
+      const cur = memories[activeIdx];
+      mTitle.textContent = cur.title;
+      mNote.textContent = cur.note;
+      mCounter.textContent = `Memory ${activeIdx + 1} of ${memories.length}`;
+    }
+
+    document.getElementById("nextMemoryBtn").addEventListener("click", () => {
+      activeIdx = (activeIdx + 1) % memories.length;
+      renderDeck();
+    });
+    renderDeck();
+
+    // Flip reasons
+    const reasons = [
+      ["01 · Warmth", "Your Presence", "You make rooms feel calmer the second you walk in."],
+      ["02 · Wit", "Your Humor", "Sharpest timing, sweetest eyes, zero effort."],
+      ["03 · Heart", "Your Loyalty", "You show up for the people you love without keeping score."],
+      ["04 · Spark", "Your Curiosity", "You still get excited by small, wonderful details."]
+    ];
+    const grid = document.getElementById("reasonsGrid");
+    reasons.forEach(([num, front, back]) => {
+      const el = document.createElement("div");
+      el.className = "flip-card";
+      el.innerHTML = `
+        <div class="flip-inner">
+          <div class="face front"><span>${num}</span><strong>${front}</strong><small style="color:var(--muted)">Tap to flip</small></div>
+          <div class="face back">${back}</div>
+        </div>
+      `;
+      el.addEventListener("click", () => el.classList.toggle("flipped"));
+      grid.appendChild(el);
+    });
+
+    // Wish jar
+    const wishes = [
+      "A midnight drive with our favorite playlist and zero destination.",
+      "Breakfast in bed on a day with no alarms.",
+      "A spontaneous weekend trip to somewhere neither of us has seen.",
+      "Polaroids pinned on a wall—one for every month this year."
+    ];
+    let wishIdx = 0;
+    const wishOutput = document.getElementById("wishOutput");
+    document.getElementById("drawWishBtn").addEventListener("click", () => {
+      wishIdx = (wishIdx + 1) % wishes.length;
+      wishOutput.textContent = `“${wishes[wishIdx]}”`;
+    });
+
+    // Gentle WebAudio chime
+    let audioCtx = null;
+    document.getElementById("chimeBtn").addEventListener("click", () => {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const start = audioCtx.currentTime + idx * 0.18;
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.08, start + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.9);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + 0.95);
+      });
+    });
+
+    // Fireworks canvas
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function burst(x, y) {
+      const palette = ["#ff5c8a", "#f5c97b", "#ff9ab8", "#ffffff", "#fb7185"];
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42 + Math.random() * 0.2;
+        const speed = 2 + Math.random() * 5.2;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.016 + Math.random() * 0.015,
+          color: palette[i % palette.length]
+        });
+      }
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => p.life > 0);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.07;
+        p.life -= p.decay;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    document.getElementById("celebrateBtn").addEventListener("click", () => {
+      burst(canvas.width * 0.3, canvas.height * 0.32);
+      setTimeout(() => burst(canvas.width * 0.7, canvas.height * 0.28), 220);
+      setTimeout(() => burst(canvas.width * 0.5, canvas.height * 0.42), 450);
+    });
+  </script>
+</body>
+</html>
